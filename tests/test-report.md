@@ -1,3 +1,4 @@
+
 # AI Email Assistant - Test Report
 
 ## 1. Test Overview
@@ -296,12 +297,234 @@ The injected validation conditions were tested across two fault injection scenar
 
 ## 12. Future Testing Plan
 
-### Phase 6
+## Phase 6: Priority Routing and Internal Notifications
 
-- Priority-based routing
-- Urgent notification generation
-- Category-based business routing
-- Notification failure handling
+### Test Objectives
+
+- Verify all supported priority routing branches.
+- Verify deterministic support team assignment.
+- Validate SLA target and deadline calculations.
+- Verify internal notification generation and Gmail send status.
+- Improve priority classification accuracy.
+- Verify fallback routing through fault injection.
+- Ensure existing classification behaviour remains functional.
+
+### End-to-End Test Results
+
+| Test ID | Scenario | Expected Priority | Actual Priority | Result |
+|---|---|---|---|---|
+| TEST-007 | Widespread platform outage | Urgent | Urgent | PASS |
+| TEST-008 | Routine CSV upload failure | Medium | Medium | PASS |
+| TEST-009 | Business partnership inquiry | Low | Low | PASS |
+| TEST-010 | Departmental CSV disruption | High | Urgent | FAIL |
+| TEST-012 | Multiple employee login failures | High | High | PASS |
+
+### Routing Verification
+
+| Test ID | Assigned Team | SLA Target | Notification | Result |
+|---|---|---|---|---|
+| TEST-007 | Incident Response Team | 30 minutes | Sent | PASS |
+| TEST-008 | Technical Support Team | 1440 minutes | Not required | PASS |
+| TEST-009 | Customer Success Team | 2880 minutes | Not required | PASS |
+| TEST-012 | Account Support Team | 240 minutes | Sent | PASS |
+
+All four successful routing cases preserved mandatory human review.
+
+Gmail draft creation and original thread identifiers were verified using workflow outputs.
+
+For High and Urgent cases, Gmail API responses contained message identifiers and the SENT label.
+
+### Priority Classification Improvement
+
+TEST-010 initially produced an Urgent classification instead of High.
+
+The incident affected a finance department and a time-sensitive business process, while the wider platform remained operational.
+
+The priority classification prompt was improved to:
+
+- Distinguish departmental disruption from widespread outages.
+- Consider actual business impact.
+- Avoid relying solely on emotional or urgent language.
+- Interpret negation and context.
+- Distinguish retrieved knowledge from confirmed incident evidence.
+- Provide clearer High and Urgent classification examples.
+
+The original TEST-010 input was retested at the AI analysis stage and correctly classified as High.
+
+No additional Gmail draft or notification was required for this classification retest.
+
+### Independent High-Priority Validation
+
+Test ID: TEST-012
+
+Scenario:
+
+Six customer service employees were unable to log in after resetting their passwords. The issue caused a significant operational backlog, but other departments remained unaffected.
+
+Expected results:
+
+- Category: Account Support
+- Priority: High
+- Knowledge reference: KB-001
+- Assigned team: Account Support Team
+- Assigned queue: priority_support_queue
+- SLA target: 240 minutes
+- Internal notification required: true
+- Human review required: true
+
+Actual result: PASS
+
+The workflow successfully created a Gmail draft, assigned the support team, calculated the SLA deadline, generated a High-priority notification, and recorded Gmail send status.
+
+### Regression Testing
+
+Regression tests were executed after updating the priority classification prompt.
+
+| Test ID | Expected Category | Expected Priority | Knowledge | Result |
+|---|---|---|---|---|
+| TEST-009 | General Inquiry | Low | None | PASS |
+| TEST-008 | Technical Support | Medium | KB-002 | PASS |
+| TEST-007 | System Incident | Urgent | KB-004 | PASS |
+| TEST-005 | Account Security | Urgent | KB-005 | PASS |
+
+Regression results:
+
+- Classification: 4/4 passed.
+- Knowledge usage: 4/4 passed.
+- AI output validation: 4/4 passed.
+- Human review enforcement: 4/4 passed.
+
+The regression tests were limited to AI analysis and output validation.
+
+### Fault Injection Testing
+
+Test ID: TEST-011
+
+A synthetic invalid priority was injected after support team assignment to test the Switch fallback branch.
+
+Injected value:
+
+```json
+{
+  "priority": "Critical",
+  "test_mode": true
+}
+```
+
+Expected results:
+
+- Fallback routing.
+- Routing completion set to false.
+- Notification blocked.
+- Manual intervention required.
+- Structured routing error returned.
+
+Actual output:
+
+```json
+{
+  "email_id": "TEST-011",
+  "priority": "Critical",
+  "routing_required": true,
+  "routing_completed": false,
+  "routing_status": "failed",
+  "routing_errors": [
+    "Unsupported priority: Critical"
+  ],
+  "notification_allowed": false,
+  "notification_sent": false,
+  "notification_status": "blocked",
+  "manual_intervention_required": true,
+  "failure_stage": "priority_routing",
+  "status": "routing_failed"
+}
+```
+
+Result: PASS
+
+This was an isolated synthetic test and did not require actual Gmail draft creation.
+
+The test verifies fallback behaviour for unexpected data reaching the Priority Router.
+
+### Defect Report
+
+#### BUG-004: Duplicate Gmail Draft Creation
+
+Severity: High
+
+Status: Open
+
+Description:
+
+Reprocessing the same Gmail message can create multiple reply drafts.
+
+Repeated processing may also generate duplicate internal notifications.
+
+Root cause:
+
+The workflow does not yet maintain persistent email processing records or idempotency controls.
+
+Planned resolution:
+
+Implement persistent email deduplication and safe processing state management in Phase 7.
+
+#### BUG-005: Priority Overclassification
+
+Severity: Medium
+
+Status: Fixed and regression tested
+
+Description:
+
+TEST-010 was classified as Urgent instead of High despite the wider platform remaining operational.
+
+Resolution:
+
+Improved priority definitions, contextual reasoning instructions, and classification examples.
+
+Verification:
+
+- Original scenario AI retest passed.
+- Independent High-priority end-to-end test passed.
+- Four regression tests passed.
+
+The fix has been verified against the current test cases only.
+
+#### BUG-006: Keyword Negation Handling
+
+Severity: Medium
+
+Status: Open
+
+Description:
+
+Keyword retrieval may return incident articles when the corresponding keywords appear in negated statements.
+
+For example, a statement that there is no widespread outage may still retrieve the platform outage article.
+
+Planned resolution:
+
+Improve contextual retrieval or introduce semantic retrieval techniques.
+
+### Additional Observations
+
+- Some AI summaries include unnecessary sender-name discrepancies.
+- AI-recommended teams may differ from deterministic routing assignments.
+- Internal notification send status does not confirm recipient acknowledgement.
+- Team assignments and SLA policies are simulated.
+- Persistent audit logging has not yet been implemented.
+
+### Phase 6 Summary
+
+- All four supported priorities exercised successfully end-to-end.
+- Four regression tests passed.
+- One fallback fault injection test passed.
+- One priority classification defect fixed.
+- Two tracked defects remain open.
+
+Phase 6 functional development is complete.
+
+Production readiness requires additional persistence, deduplication, error recovery, security review, and monitoring.
 
 ### Phase 7
 

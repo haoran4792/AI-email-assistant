@@ -1,89 +1,164 @@
 # AI Email Assistant
 
-An AI-powered customer support email automation system built with n8n, DeepSeek, Gmail API, and Docker.
+An AI-powered customer support email automation system built with n8n, DeepSeek, Gmail API, and JavaScript.
 
-The project demonstrates how large language models can be integrated into practical business workflows using knowledge retrieval, structured output validation, conditional routing, and human-in-the-loop review.
+The system automatically analyses incoming customer emails, retrieves relevant knowledge, generates reply drafts, assigns support teams, calculates SLA targets, and sends internal notifications for high-priority incidents.
 
-## Project Overview
+All customer-facing replies require human review before being sent.
 
-Customer support teams often spend significant time reading incoming emails, identifying customer issues, searching internal documentation, and preparing responses.
+## Project Objectives
 
-This project automates these repetitive tasks while maintaining human oversight and preventing unvalidated AI-generated responses from being sent directly to customers.
-
-The system retrieves incoming Gmail messages, analyses customer requests, retrieves relevant knowledge, generates structured AI responses, validates the results, and creates reply drafts for human review.
-
-## Key Features
-
-### Email Processing
-
-- Gmail API integration using OAuth 2.0
-- Gmail Trigger for incoming email retrieval
-- Email extraction and data normalization
-- Input validation and email address validation
-- Preservation of Gmail message and thread identifiers
-- Support for simulated and Gmail-based email workflows
-
-### AI-Powered Email Analysis
-
-- Customer request classification
-- Priority classification
-- Sentiment analysis
-- Language detection
-- Internal email summarization
-- Recommended follow-up actions
-- AI-generated customer reply drafts
-- Structured JSON output
-
-### Retrieval-Augmented Generation (RAG)
-
-- Local JSON-based support knowledge base
-- Keyword-based knowledge retrieval
-- Relevance scoring and ranking
-- Retrieval of up to three relevant knowledge articles
-- Knowledge reference tracking
-- Fallback handling when no relevant knowledge is found
-
-The current implementation uses lightweight keyword-based retrieval rather than vector embeddings or a vector database.
-
-### AI Guardrails and Validation
-
-- Required field validation
-- Category enum validation
-- Priority enum validation
-- Knowledge reference validation
-- Knowledge usage consistency checks
-- Mandatory human review
-- Internal knowledge ID leakage detection
-- Conditional routing for invalid AI outputs
-- Prompt-level protection against instruction injection
-- Restrictions against unsupported company policies and commitments
-- Customer privacy and sensitive information protection
-
-### Gmail Draft Integration
-
-- Create Gmail reply drafts through the Gmail API
-- Associate drafts with the original email thread
-- Automatically populate recipient, subject, and reply content
-- Block invalid AI outputs from draft creation
-- Require human review before sending
-- No automatic email sending
+- Automate repetitive customer support email processing.
+- Improve email classification and prioritisation.
+- Generate knowledge-grounded customer reply drafts.
+- Reduce manual triage and routing effort.
+- Support human-in-the-loop AI workflows.
+- Improve reliability through validation and testing.
 
 ## Technology Stack
 
 | Technology | Purpose |
-| --- | --- |
+|---|---|
 | n8n | Workflow automation and orchestration |
-| DeepSeek | Large language model |
-| JavaScript | Data processing and validation |
-| Gmail API | Email retrieval and draft creation |
+| DeepSeek | AI-powered email analysis |
+| JavaScript | Data processing and business logic |
+| Gmail API | Email retrieval, draft creation and internal notifications |
 | OAuth 2.0 | Gmail authentication |
-| Docker | Containerized deployment |
-| Docker Compose | Environment configuration |
-| JSON | Knowledge base and structured data |
+| Docker | Containerised development environment |
+| JSON | Knowledge base and test fixtures |
 | Git and GitHub | Version control |
-| Markdown | Project documentation |
 
-## System Architecture
+## Core Features
+
+### 1. Email Processing
+
+- Retrieve incoming emails through Gmail API.
+- Extract and normalise email information.
+- Validate required fields and email addresses.
+- Preserve original Gmail message and thread identifiers.
+
+### 2. Retrieval-Augmented Generation (RAG)
+
+- Load a local JSON-based support knowledge base.
+- Retrieve relevant articles using keyword-based relevance scoring.
+- Provide retrieved knowledge as context for AI analysis.
+- Track knowledge references and knowledge usage.
+- Support emails without matching knowledge articles.
+
+### 3. AI Email Analysis
+
+The AI model generates structured information including:
+
+- Email category
+- Priority
+- Sentiment
+- Language
+- Incident summary
+- Recommended internal action
+- Knowledge references
+- Customer reply subject
+- Customer reply body
+- Human review requirement
+
+Supported categories:
+
+- Account Support
+- Technical Support
+- Billing Support
+- System Incident
+- Account Security
+- General Inquiry
+
+### 4. AI Output Validation and Guardrails
+
+- Validate required output fields.
+- Enforce supported categories and priorities.
+- Verify knowledge references against retrieved articles.
+- Validate knowledge usage consistency.
+- Enforce mandatory human review.
+- Detect internal knowledge identifiers exposed in customer replies.
+- Block invalid AI outputs from draft creation.
+
+Prompt-level safeguards also discourage:
+
+- Unsupported business promises.
+- Invented company policies.
+- Requests for passwords or verification codes.
+- Unverified incident recovery times.
+- Instructions embedded in untrusted customer emails.
+
+These safeguards reduce risk but do not guarantee complete AI safety.
+
+### 5. Gmail Integration
+
+- Authenticate using OAuth 2.0.
+- Retrieve incoming customer emails.
+- Create AI-generated reply drafts.
+- Preserve original conversation threads.
+- Require human review before customer replies are sent.
+
+The workflow does not automatically send customer-facing replies.
+
+### 6. Priority-Based Routing
+
+Emails are classified according to business impact, affected users, service availability, security risk, and time sensitivity.
+
+| Priority | Response Target | Assigned Queue | Notification |
+|---|---|---|---|
+| Low | 48 hours | general_queue | No |
+| Medium | 24 hours | standard_support_queue | No |
+| High | 4 hours | priority_support_queue | Yes |
+| Urgent | 30 minutes | urgent_incident_queue | Yes |
+
+These are simulated SLA policies for demonstration purposes.
+
+### 7. Support Team Assignment
+
+| Category | Assigned Team |
+|---|---|
+| Account Support | Account Support Team |
+| Technical Support | Technical Support Team |
+| Billing Support | Finance Team |
+| System Incident | Incident Response Team |
+| Account Security | Security Team |
+| General Inquiry | Customer Success Team |
+
+Team and queue assignments are represented as structured workflow data.
+
+### 8. SLA Calculation
+
+- Calculate response deadlines using configured priority policies.
+- Generate UTC timestamps.
+- Include response targets and deadlines in internal notifications.
+
+The current implementation uses calendar time and the Gmail message date.
+
+### 9. Automated Internal Notifications
+
+High-priority and urgent emails generate internal notifications containing:
+
+- Incident category and priority
+- Assigned support team
+- Assigned queue
+- AI-generated incident summary
+- Recommended internal action
+- SLA target and deadline
+- Gmail conversation link
+- Human review reminder
+
+Notifications are sent to a configured internal test mailbox.
+
+The workflow records Gmail message identifiers and send status.
+
+### 10. Failure Handling
+
+- Block invalid AI outputs.
+- Detect unsupported routing priorities.
+- Route unexpected priority values to a fallback branch.
+- Generate structured failure information.
+- Mark failed items for manual intervention.
+
+## Workflow Architecture
 
 ```mermaid
 flowchart TD
@@ -93,174 +168,41 @@ flowchart TD
     D --> E[Parse Knowledge Base]
     E --> F[Retrieve Relevant Knowledge]
     F --> G[AI Email Analysis]
-    H[DeepSeek Chat Model] -.-> G
-    I[Structured Output Parser] -.-> G
-    G --> J[Validate AI Output]
-    J --> K{Check Validation Result}
-    K -->|Valid| L[Prepare Email Draft]
-    L --> M[Create Gmail Draft]
-    M --> N[Human Review in Gmail]
-    K -->|Invalid| O[Handle Validation Failure]
+    G --> H[Validate AI Output]
+    H --> I{Validation Passed?}
+
+    I -->|No| J[Handle Validation Failure]
+    I -->|Yes| K[Prepare Email Draft]
+
+    K --> L[Create Gmail Draft]
+    L --> M[Prepare Routing Data]
+    M --> N[Assign Support Team]
+    N --> O{Priority Router}
+
+    O -->|Low or Medium| P[Complete Standard Routing]
+    O -->|High or Urgent| Q[Prepare Internal Notification]
+    Q --> R[Send Internal Notification]
+    R --> S[Record Notification Result]
+
+    O -->|Fallback| T[Handle Routing Failure]
+
+    P --> U[Awaiting Human Review]
+    S --> U
 ```
-
-## Workflow Description
-
-### 1. Email Retrieval
-
-The Gmail Trigger retrieves incoming test emails using OAuth 2.0 authentication.
-
-The current workflow uses a restricted Gmail search filter to limit processing to designated test emails.
-
-### 2. Email Extraction and Normalization
-
-Incoming Gmail data is transformed into a consistent structure containing:
-
-- Email ID
-- Thread ID
-- Message ID
-- Sender
-- Customer name
-- Subject
-- Email body
-- Email date
-- Processing status
-
-Required fields and sender email addresses are validated before further processing.
-
-### 3. Knowledge Retrieval
-
-The workflow loads a local support knowledge base and compares email content against article keywords.
-
-Relevant articles are ranked by matching keyword count.
-
-The highest-ranked articles are provided to the AI model as additional context.
-
-### 4. AI Email Analysis
-
-DeepSeek analyses the email and retrieved knowledge to generate structured business information and a customer-facing reply draft.
-
-The model is instructed to avoid unsupported claims, unauthorized actions, and unnecessary requests for sensitive information.
-
-### 5. Output Validation
-
-A JavaScript validation layer independently checks the structured AI output.
-
-Invalid categories, priorities, missing fields, unsupported knowledge references, and other validation failures are detected before draft creation.
-
-### 6. Conditional Routing
-
-Valid outputs are routed to the draft preparation process.
-
-Invalid outputs are routed to a validation failure branch for manual intervention.
-
-### 7. Gmail Draft Creation
-
-Validated reply content is used to create a Gmail draft associated with the original email thread.
-
-The workflow does not automatically send emails.
-
-A human reviewer must inspect the draft before sending it.
-
-## Email Classification
-
-The system supports six standardized email categories.
-
-| Category | Description |
-| --- | --- |
-| Account Support | Login and account access issues |
-| Technical Support | Software errors and technical issues |
-| Billing Support | Invoices, payments, and refund requests |
-| System Incident | Platform outages and service disruptions |
-| Account Security | Suspicious activity and account compromise |
-| General Inquiry | General questions and partnership requests |
-
-## Priority Classification
-
-| Priority | Description |
-| --- | --- |
-| Low | General and informational requests |
-| Medium | Routine customer support issues |
-| High | Significant customer impact |
-| Urgent | Critical incidents and security issues |
-
-Priority values are validated against a predefined list.
 
 ## Knowledge Base
 
-The project includes five simulated customer support knowledge articles.
+The demonstration knowledge base contains five support articles:
 
-| Reference | Category | Topic |
-| --- | --- | --- |
-| KB-001 | Account Support | Unable to log in |
-| KB-002 | Technical Support | CSV file upload failure |
-| KB-003 | Billing Support | Incorrect invoice or payment |
-| KB-004 | System Incident | Platform unavailable |
-| KB-005 | Account Security | Suspicious account activity |
+| Reference | Topic |
+|---|---|
+| KB-001 | Account login issues |
+| KB-002 | CSV upload failures |
+| KB-003 | Billing and payment issues |
+| KB-004 | Platform outages |
+| KB-005 | Suspicious account activity |
 
-Each article contains:
-
-- Article ID
-- Category
-- Title
-- Search keywords
-- Recommended solutions
-- Escalation guidance
-
-The knowledge base contains simulated company information for demonstration purposes.
-
-## Structured AI Output
-
-The AI model returns the following structured fields:
-
-```json
-{
-  "category": "Account Support",
-  "priority": "Medium",
-  "sentiment": "Neutral",
-  "language": "English",
-  "summary": "Customer reports a login issue.",
-  "requires_human_review": true,
-  "knowledge_used": true,
-  "knowledge_references": [
-    "KB-001"
-  ],
-  "suggested_action": "Review account access troubleshooting guidance.",
-  "reply_subject": "Re: Unable to log in",
-  "reply_body": "Hello, thank you for contacting us."
-}
-```
-
-## Validation Rules
-
-The independent validation layer checks:
-
-1. Valid AI output structure.
-2. Required non-empty string fields.
-3. Allowed email categories.
-4. Allowed priority levels.
-5. Valid knowledge references.
-6. Knowledge usage consistency.
-7. Mandatory human review.
-8. Internal knowledge ID exposure in customer replies.
-
-Failed validation prevents the workflow from proceeding to the Gmail draft creation branch.
-
-## Human-in-the-Loop Design
-
-The system follows a draft-only approach.
-
-AI-generated responses are treated as suggestions rather than final business decisions.
-
-The workflow does not automatically:
-
-- Send customer emails
-- Approve refunds
-- Modify customer accounts
-- Reset customer passwords
-- Resolve technical incidents
-- Perform operational escalation actions
-
-Human reviewers retain responsibility for reviewing responses and performing business operations.
+Knowledge retrieval currently uses keyword matching rather than vector embeddings.
 
 ## Project Structure
 
@@ -268,14 +210,14 @@ Human reviewers retain responsibility for reviewing responses and performing bus
 ai-email-assistant/
 ├── knowledge-base/
 │   └── support-faq.json
-├── tests/
-│   ├── email-test-cases.json
-│   └── test-report.md
 ├── workflows/
 │   ├── email-processing.json
 │   └── gmail-email-processing.json
-├── .gitignore
+├── tests/
+│   ├── email-test-cases.json
+│   └── test-report.md
 ├── docker-compose.yml
+├── .gitignore
 └── README.md
 ```
 
@@ -284,188 +226,110 @@ ai-email-assistant/
 ### Prerequisites
 
 - Docker Desktop
-- Docker Compose
-- DeepSeek API account
-- Google Cloud project
-- Gmail account for testing
+- Git
+- DeepSeek API credentials
+- Google Cloud project with Gmail API enabled
+- Gmail OAuth 2.0 credentials
 
-### 1. Clone the Repository
-
-Clone this repository and open the project directory.
-
-### 2. Start n8n
+### Start n8n
 
 ```bash
 docker compose up -d
 ```
 
-Open n8n in your browser:
+Open:
 
 ```text
 http://localhost:5678
 ```
 
-### 3. Import Workflows
+### Configure the Workflow
 
-Import the workflow JSON files from the workflows directory.
+1. Import the workflow JSON file into n8n.
+2. Configure the DeepSeek credentials.
+3. Configure Gmail OAuth 2.0 credentials.
+4. Verify the knowledge base file path.
+5. Configure an internal test notification recipient.
+6. Use synthetic test emails for manual testing.
 
-Available workflows:
+Never commit API keys, OAuth secrets, access tokens, or personal email data.
 
-- email-processing.json: simulated email processing workflow
-- gmail-email-processing.json: Gmail-integrated workflow
-
-### 4. Configure DeepSeek Credentials
-
-Create a DeepSeek credential within n8n using your own API key.
-
-Associate the credential with the DeepSeek Chat Model node.
-
-Do not store API keys in the repository.
-
-### 5. Configure Gmail OAuth
-
-1. Create a Google Cloud project.
-2. Enable the Gmail API.
-3. Configure the OAuth consent screen.
-4. Add a test user when using testing mode.
-5. Create a Web Application OAuth client.
-6. Configure the following authorized redirect URI:
-
-```text
-http://localhost:5678/rest/oauth2-credential/callback
-```
-
-7. Enter the OAuth client credentials in n8n.
-8. Connect the Gmail test account.
-9. Associate the credential with the Gmail Trigger and Gmail Draft nodes.
-
-OAuth testing-mode credentials may require periodic reauthorization.
-
-### 6. Run the Workflow
-
-Use simulated emails or designated Gmail test messages.
-
-The Gmail workflow currently uses the following search filter:
-
-```text
-in:inbox subject:AI-TEST
-```
-
-For individual test cases, use a more specific subject filter.
-
-Example:
-
-```text
-in:inbox subject:AI-TEST-001
-```
-
-Review generated drafts manually in Gmail.
-
-Keep the workflow unpublished during development until duplicate processing protection and operational error handling are implemented.
+Keep the Gmail workflow unpublished until duplicate processing protection has been implemented.
 
 ## Testing
 
-The project includes functional testing, Gmail integration testing, regression testing, and fault injection testing.
+Testing includes:
 
-### Functional and Regression Testing
+- Functional testing
+- Gmail integration testing
+- Knowledge retrieval testing
+- Structured output validation
+- Priority classification testing
+- End-to-end workflow testing
+- Regression testing
+- Fault injection testing
 
-| Test ID | Scenario | Expected Category | Priority | Result |
-| --- | --- | --- | --- | --- |
-| TEST-001 | Login failure | Account Support | Medium | PASS |
-| TEST-002 | CSV upload failure | Technical Support | Medium | PASS |
-| TEST-003 | Duplicate charge and refund | Billing Support | Medium | PASS |
-| TEST-004 | Platform outage | System Incident | Urgent | PASS |
-| TEST-005 | Suspicious account activity | Account Security | Urgent | PASS |
-| TEST-006 | Partnership inquiry | General Inquiry | Low | PASS |
+### Phase 6 Test Results
 
-### Fault Injection Testing
+| Test ID | Scenario | Result |
+|---|---|---|
+| TEST-007 | Platform outage | PASS |
+| TEST-008 | Routine CSV upload failure | PASS |
+| TEST-009 | Business partnership inquiry | PASS |
+| TEST-010 | Significant departmental disruption | Initial failure; AI retest passed |
+| TEST-011 | Invalid routing priority | PASS |
+| TEST-012 | Multiple employee login failures | PASS |
 
-The following validation conditions were successfully detected across two fault injection tests:
+All four supported priorities have been successfully exercised through end-to-end routing tests.
 
-- Missing required field
-- Invalid priority
-- Invalid knowledge reference
-- Attempted human review bypass
-- Internal knowledge ID exposure
-- Invalid category
+Following a priority classification prompt improvement, four regression cases passed.
 
-Both fault injection tests were routed to the validation failure branch.
+An independent High-priority scenario also passed end-to-end testing.
 
-### Gmail Integration Results
+Detailed results are available in `tests/test-report.md`.
 
-- Six Gmail-based end-to-end test scenarios completed
-- Gmail draft creation verified
-- Original email thread association verified
-- Six post-optimization regression scenarios passed
-- Five knowledge-supported scenarios retrieved expected articles
-- One unsupported scenario correctly returned no knowledge match
-- Two urgent scenarios correctly identified
-- Mandatory human review retained in all normal test cases
+## Security and Responsible AI
 
-These results represent the selected test dataset and do not establish production-level accuracy or reliability.
+- Human approval is required for customer-facing replies.
+- Customer emails are treated as untrusted input.
+- AI-generated information must be verified before operational action.
+- Invalid outputs are blocked from draft creation.
+- Internal notifications are restricted to a configured test recipient.
+- Credentials are managed separately from workflow source files.
 
-See tests/test-report.md for detailed testing information.
-
-## Security and Privacy
-
-- API credentials are managed within n8n.
-- Sensitive credentials must not be committed to GitHub.
-- Test emails should contain synthetic customer information.
-- Customer-facing responses must not expose internal knowledge IDs.
-- AI responses are independently validated before draft creation.
-- Customer passwords and verification codes must not be requested.
-- Email content is processed by an external AI provider.
-- Real customer data requires appropriate privacy and security controls.
+Only synthetic or appropriately authorised data should be processed.
 
 ## Current Limitations
 
-- The workflow is currently designed for single-email processing.
-- Knowledge retrieval uses keyword matching rather than semantic search.
-- The knowledge base is small and simulated.
-- Automated polling has not been fully verified.
-- Duplicate email processing prevention is not yet implemented.
-- Persistent processing logs are not yet implemented.
-- Comprehensive error handling and retry mechanisms are pending.
-- Email extraction currently relies on plain-text content.
-- Prompt-level guardrails cannot guarantee complete protection against prompt injection or hallucinations.
-- AI-generated recommendations may occasionally require correction during human review.
-- The current tests use a limited number of synthetic scenarios.
-- The system is not intended for unattended production use.
+- Duplicate email processing protection is not yet implemented.
+- Reprocessing may create duplicate drafts or notifications.
+- Processing records are not stored in a persistent application database.
+- Knowledge retrieval uses basic keyword matching.
+- Keyword matching does not reliably understand negation.
+- AI classification remains probabilistic.
+- Some AI summaries contain unnecessary identity-related observations.
+- The workflow currently assumes single-email processing.
+- SLA calculations do not account for business hours or holidays.
+- Support team and queue assignments are simulated.
+- Gmail send status does not prove recipient delivery or acknowledgement.
+- Internal notifications depend on successful draft creation.
+- Fallback routing does not capture every upstream workflow error.
 
 ## Development Roadmap
 
-- [x] Phase 1 - Docker and Project Setup
-- [x] Phase 2 - Email Processing Workflow
-- [x] Phase 3 - DeepSeek AI Integration
-- [x] Phase 4 - RAG and AI Guardrails
-- [x] Phase 5 - Gmail Integration
-- [ ] Phase 6 - Priority Routing and Notifications
-- [ ] Phase 7 - Logging, Deduplication and Error Handling
-- [ ] Phase 8 - Documentation and Portfolio Demo
-
-## Learning Objectives
-
-This project demonstrates practical experience in:
-
-- Workflow automation
-- API integration
-- OAuth 2.0 authentication
-- Large language model integration
-- Prompt engineering
-- Retrieval-augmented generation
-- Structured data processing
-- JavaScript validation
-- Business rule implementation
-- Conditional workflow routing
-- Software testing and regression testing
-- Human-in-the-loop AI system design
-- Docker-based deployment
-- Git version control
+- [x] Phase 1: Project and Docker environment setup
+- [x] Phase 2: Email processing workflow
+- [x] Phase 3: DeepSeek AI integration
+- [x] Phase 4: RAG and AI output guardrails
+- [x] Phase 5: Gmail integration and draft creation
+- [x] Phase 6: Priority routing and internal notifications
+- [ ] Phase 7: Persistence, deduplication and reliability
+- [ ] Phase 8: Demonstration and deployment documentation
 
 ## Author
 
 Haoran Zhang
 
-RMIT University - Computer Science Graduate
+Computer Science graduate, RMIT University.
 
-This project was developed as a personal portfolio project to explore practical AI automation and customer support workflows.
+This project demonstrates practical AI automation, API integration, workflow engineering, software testing, and responsible AI implementation.
