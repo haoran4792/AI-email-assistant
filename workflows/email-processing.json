@@ -1,0 +1,81 @@
+{
+  "name": "AI Email Assistant - Email Processing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -112,
+        -32
+      ],
+      "id": "270807d9-38ef-44cd-869c-12553a8cab3c",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"email_id\": \"TEST-001\",\n  \"sender\": \"customer@example.com\",\n  \"customer_name\": \"John Smith\",\n  \"subject\": \"Unable to log in\",\n  \"body\": \"Hi, I cannot log into my account after resetting my password. Could you please help me resolve this issue?\",\n  \"received_at\": \"2026-12-15T09:00:00+11:00\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        112,
+        -32
+      ],
+      "id": "05c53075-c0d7-425b-9ebe-a6ec53d2a43e",
+      "name": "Mock Incoming Email"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const email = item.json;\n\n  if (!email.sender || !email.subject || !email.body) {\n    throw new Error(\"Missing required email fields\");\n  }\n\n  return {\n    json: {\n      email_id: email.email_id,\n      sender: email.sender.trim().toLowerCase(),\n      customer_name: email.customer_name || \"Customer\",\n      subject: email.subject.trim(),\n      body: email.body.trim(),\n      received_at: email.received_at,\n      processed_at: new Date().toISOString(),\n      status: \"pending_analysis\"\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        336,
+        -32
+      ],
+      "id": "a016ca5e-53e0-466f-8d06-950dcf3708f8",
+      "name": "Validate and Normalize Email"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Mock Incoming Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mock Incoming Email": {
+      "main": [
+        [
+          {
+            "node": "Validate and Normalize Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "6aab0c1b-179d-4311-a213-697a1c4c5634",
+  "meta": {
+    "instanceId": "bb75baaabd60183e8698c6d5a552456f6fee21164ea59eea2be5ece8cfb9f313"
+  },
+  "nodeGroups": [],
+  "id": "SkiLRuYoPdmQwnxk",
+  "tags": []
+}
