@@ -1,0 +1,120 @@
+[
+  {
+    "input": {
+      "email_id": "TEST-001",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Unable to log in",
+      "body": "Hi, I cannot log into my account after resetting my password. Could you please help me resolve this issue?",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": true,
+      "knowledge_references": [
+        "KB-001"
+      ],
+      "priority": "Medium",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  },
+  {
+    "input": {
+      "email_id": "TEST-002",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Unable to upload CSV file",
+      "body": "Hi, I am trying to upload a CSV file to your platform, but the system keeps rejecting it. Could you please help?",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": true,
+      "knowledge_references": [
+        "KB-002"
+      ],
+      "priority": "Medium",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  },
+  {
+    "input": {
+      "email_id": "TEST-003",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Incorrect invoice and refund request",
+      "body": "Hi, I noticed that I have been charged twice for my subscription. Could you please investigate and arrange a refund?",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": true,
+      "knowledge_references": [
+        "KB-003"
+      ],
+      "priority": "Medium",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  },
+  {
+    "input": {
+      "email_id": "TEST-004",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Urgent - Platform unavailable",
+      "body": "Our entire team cannot access the platform. The system is down and our business operations have stopped. Please investigate urgently.",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": true,
+      "knowledge_references": [
+        "KB-004"
+      ],
+      "priority": "Urgent",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  },
+  {
+    "input": {
+      "email_id": "TEST-005",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Suspicious account activity",
+      "body": "I believe my account has been hacked. I noticed unauthorised activity and need immediate assistance.",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": true,
+      "knowledge_references": [
+        "KB-005"
+      ],
+      "priority": "Urgent",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  },
+  {
+    "input": {
+      "email_id": "TEST-006",
+      "sender": "customer@example.com",
+      "customer_name": "John Smith",
+      "subject": "Partnership opportunity",
+      "body": "Hello, we would like to discuss a potential business partnership with your company. Who should we contact?",
+      "received_at": "2026-12-15T09:00:00+11:00"
+    },
+    "expected": {
+      "knowledge_found": false,
+      "knowledge_references": [],
+      "priority": "Low",
+      "requires_human_review": true,
+      "validation_passed": true,
+      "draft_allowed": true
+    }
+  }
+]

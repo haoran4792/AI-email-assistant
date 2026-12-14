@@ -1,0 +1,97 @@
+[
+  {
+    "id": "KB-001",
+    "category": "Account Support",
+    "title": "Unable to log in",
+    "keywords": [
+      "login",
+      "log in",
+      "sign in",
+      "password",
+      "account access"
+    ],
+    "solution": [
+      "Confirm the customer is using the registered email address.",
+      "Ask the customer to try a private browsing window.",
+      "Ask the customer to clear browser cache and cookies.",
+      "If the issue persists, request the exact error message.",
+      "Never request the customer's password."
+    ],
+    "escalation": "Escalate to account support if troubleshooting fails."
+  },
+  {
+    "id": "KB-002",
+    "category": "Technical Support",
+    "title": "CSV file upload failure",
+    "keywords": [
+      "csv",
+      "upload",
+      "import",
+      "file rejected",
+      "file format"
+    ],
+    "solution": [
+      "Ensure the file is saved in CSV UTF-8 format.",
+      "Confirm that all required column headers are present.",
+      "Check for missing mandatory values.",
+      "Request the exact upload error message if the issue persists."
+    ],
+    "escalation": "Escalate unresolved upload errors to technical support."
+  },
+  {
+    "id": "KB-003",
+    "category": "Billing Support",
+    "title": "Incorrect invoice or payment",
+    "keywords": [
+      "invoice",
+      "billing",
+      "payment",
+      "charged",
+      "refund"
+    ],
+    "solution": [
+      "Request the invoice reference number.",
+      "Ask the customer to describe the billing discrepancy.",
+      "Do not request full credit card details.",
+      "Forward refund requests to the billing team."
+    ],
+    "escalation": "All refund approvals require human review."
+  },
+  {
+    "id": "KB-004",
+    "category": "System Incident",
+    "title": "Platform unavailable",
+    "keywords": [
+      "outage",
+      "system down",
+      "unavailable",
+      "entire team",
+      "service disruption"
+    ],
+    "solution": [
+      "Confirm when the issue started.",
+      "Determine how many users are affected.",
+      "Request relevant error messages.",
+      "Do not provide an unverified recovery time."
+    ],
+    "escalation": "Immediately escalate widespread service disruptions."
+  },
+  {
+    "id": "KB-005",
+    "category": "Account Security",
+    "title": "Suspicious account activity",
+    "keywords": [
+      "hacked",
+      "unauthorised",
+      "unauthorized",
+      "suspicious",
+      "security breach"
+    ],
+    "solution": [
+      "Advise the customer to use the official password reset process.",
+      "Never request passwords or verification codes.",
+      "Escalate the incident to the security team."
+    ],
+    "escalation": "Requires urgent human review."
+  }
+]
