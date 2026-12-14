@@ -1,0 +1,22 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# n8n data and credentials
+n8n_data/
+credentials/
+
+# Dependencies
+node_modules/
+__pycache__/
+
+# Logs and databases
+*.log
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Operating system files
+.DS_Store
+Thumbs.db
