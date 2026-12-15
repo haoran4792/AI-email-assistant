@@ -68,7 +68,7 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        1232,
+        2576,
         0
       ],
       "id": "3fa711fe-dbf9-49cb-a38d-9a89cee45d0a",
@@ -85,7 +85,7 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
       "typeVersion": 1.1,
       "position": [
-        1232,
+        2576,
         192
       ],
       "id": "977ca83b-d078-4cbf-8c08-618503c25b13",
@@ -104,7 +104,7 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        1376,
+        2720,
         192
       ],
       "id": "27b752ce-d5fb-4f7d-a93b-1f2b9035aef2",
@@ -118,7 +118,7 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        640,
+        1984,
         0
       ],
       "id": "59ac1153-6eec-4e2c-a7ed-d05c45315662",
@@ -132,7 +132,7 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        864,
+        2208,
         0
       ],
       "id": "fbe06cae-4ede-48b4-af41-05b76e0dcc00",
@@ -140,12 +140,12 @@
     },
     {
       "parameters": {
-        "jsCode": "// 1. Retrieve the original email\nconst email = $(\"Validate and Normalize Email\").first().json;\n\n// 2. Retrieve the parsed knowledge base\nconst knowledgeBase = $input.first().json.data;\n\nif (!Array.isArray(knowledgeBase)) {\n  throw new Error(\"Invalid knowledge base format\");\n}\n\n// 3. Combine email subject and body\nconst searchText = `${email.subject} ${email.body}`.toLowerCase();\n\n// 4. Calculate keyword matching scores\nconst rankedKnowledge = knowledgeBase.map(article => {\n  const matchedKeywords = article.keywords.filter(keyword =>\n    searchText.includes(keyword.toLowerCase())\n  );\n\n  return {\n    ...article,\n    relevance_score: matchedKeywords.length,\n    matched_keywords: matchedKeywords\n  };\n});\n\n// 5. Select the top 3 relevant articles\nconst relevantKnowledge = rankedKnowledge\n  .filter(article => article.relevance_score > 0)\n  .sort((a, b) => b.relevance_score - a.relevance_score)\n  .slice(0, 3);\n\n// 6. Combine email and retrieved knowledge\nreturn [\n  {\n    json: {\n      ...email,\n      knowledge_found: relevantKnowledge.length > 0,\n      knowledge_count: relevantKnowledge.length,\n      knowledge_references: relevantKnowledge.map(article => article.id),\n      relevant_knowledge: relevantKnowledge,\n      status: \"knowledge_retrieved\"\n    }\n  }\n];"
+        "jsCode": "// 1. Retrieve the original email\nconst email = $(\"Restore Email Data\").first().json;\n\n// 2. Retrieve the parsed knowledge base\nconst knowledgeBase = $input.first().json.data;\n\nif (!Array.isArray(knowledgeBase)) {\n  throw new Error(\"Invalid knowledge base format\");\n}\n\n// 3. Combine email subject and body\nconst searchText = `${email.subject} ${email.body}`.toLowerCase();\n\n// 4. Calculate keyword matching scores\nconst rankedKnowledge = knowledgeBase.map(article => {\n  const matchedKeywords = article.keywords.filter(keyword =>\n    searchText.includes(keyword.toLowerCase())\n  );\n\n  return {\n    ...article,\n    relevance_score: matchedKeywords.length,\n    matched_keywords: matchedKeywords\n  };\n});\n\n// 5. Select the top 3 relevant articles\nconst relevantKnowledge = rankedKnowledge\n  .filter(article => article.relevance_score > 0)\n  .sort((a, b) => b.relevance_score - a.relevance_score)\n  .slice(0, 3);\n\n// 6. Combine email and retrieved knowledge\nreturn [\n  {\n    json: {\n      ...email,\n      knowledge_found: relevantKnowledge.length > 0,\n      knowledge_count: relevantKnowledge.length,\n      knowledge_references: relevantKnowledge.map(article => article.id),\n      relevant_knowledge: relevantKnowledge,\n      status: \"knowledge_retrieved\"\n    }\n  }\n];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1056,
+        2400,
         0
       ],
       "id": "17456522-689c-4c7b-9671-0c96779f191b",
@@ -158,7 +158,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1792,
+        3136,
         0
       ],
       "id": "e9f87c62-a4a2-4b22-b3f7-85197a0a588c",
@@ -192,7 +192,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1984,
+        3328,
         0
       ],
       "id": "b58c0cc6-b196-4b9a-8c86-10162067d09e",
@@ -208,7 +208,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2192,
+        4432,
         -32
       ],
       "id": "a42de8b4-acfd-49f2-862a-8f5ff4c7b734",
@@ -224,7 +224,7 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        2192,
+        3536,
         112
       ],
       "id": "31125909-0b88-44e8-8d2f-08f9541d7916",
@@ -243,7 +243,7 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        2416,
+        5328,
         -80
       ],
       "id": "ad848195-66ad-4399-8604-ae3473bdb298",
@@ -263,7 +263,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2640,
+        5552,
         -80
       ],
       "id": "cfee4114-0cf1-4577-9ee1-6127bc429cd2",
@@ -381,7 +381,7 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        3312,
+        6896,
         -80
       ],
       "id": "d926adc1-e161-444d-a15f-800574153291",
@@ -394,7 +394,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2864,
+        6448,
         -80
       ],
       "id": "573c6321-fac5-491b-8d64-5068274a2867",
@@ -407,7 +407,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3584,
+        7168,
         0
       ],
       "id": "106f8a68-f090-4b43-9fd7-6458a720cc1b",
@@ -424,7 +424,7 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        3808,
+        8288,
         0
       ],
       "id": "3f6e033b-6d75-4262-b1a6-74626d5bae4b",
@@ -439,12 +439,12 @@
     },
     {
       "parameters": {
-        "jsCode": "// Retrieve the original notification data\nconst email = $(\"Prepare Internal Notification\").first().json;\n\n// Retrieve Gmail API response\nconst result = $input.first().json;\n\n// Verify notification preparation\nif (\n  email.notification_prepared !== true ||\n  email.notification_required !== true\n) {\n  throw new Error(\"Notification was not properly prepared\");\n}\n\n// Validate Gmail message ID\nif (\n  typeof result.id !== \"string\" ||\n  result.id.trim() === \"\"\n) {\n  throw new Error(\"Missing notification message ID\");\n}\n\n// Validate Gmail thread ID\nif (\n  typeof result.threadId !== \"string\" ||\n  result.threadId.trim() === \"\"\n) {\n  throw new Error(\"Missing notification thread ID\");\n}\n\n// Verify that Gmail marked the message as sent\nif (!result.labelIds?.includes(\"SENT\")) {\n  throw new Error(\"Notification send status could not be verified\");\n}\n\n// Combine notification data and delivery result\nreturn [\n  {\n    json: {\n      ...email,\n\n      notification_message_id: result.id,\n      notification_thread_id: result.threadId,\n      notification_labels: result.labelIds,\n\n      notification_sent: true,\n      notification_status: \"sent\",\n      notification_sent_at: new Date().toISOString(),\n\n      routing_required: false,\n      routing_completed: true,\n      routing_status: \"completed\",\n\n      status: \"awaiting_human_review\",\n\n      completed_at: new Date().toISOString()\n    }\n  }\n];\n"
+        "jsCode": "// Retrieve the original notification data\nconst email = $(\"Restore Notification Data\").first().json;\n\n// Retrieve Gmail API response\nconst result = $input.first().json;\n\n// Verify notification preparation\nif (\n  email.notification_prepared !== true ||\n  email.notification_required !== true\n) {\n  throw new Error(\"Notification was not properly prepared\");\n}\n\n// Validate Gmail message ID\nif (\n  typeof result.id !== \"string\" ||\n  result.id.trim() === \"\"\n) {\n  throw new Error(\"Missing notification message ID\");\n}\n\n// Validate Gmail thread ID\nif (\n  typeof result.threadId !== \"string\" ||\n  result.threadId.trim() === \"\"\n) {\n  throw new Error(\"Missing notification thread ID\");\n}\n\n// Verify that Gmail marked the message as sent\nif (!result.labelIds?.includes(\"SENT\")) {\n  throw new Error(\"Notification send status could not be verified\");\n}\n\n// Combine notification data and delivery result\nreturn [\n  {\n    json: {\n      ...email,\n\n      notification_message_id: result.id,\n      notification_thread_id: result.threadId,\n      notification_labels: result.labelIds,\n\n      notification_sent: true,\n      notification_status: \"sent\",\n      notification_sent_at: new Date().toISOString(),\n\n      routing_required: false,\n      routing_completed: true,\n      routing_status: \"completed\",\n\n      status: \"awaiting_human_review\",\n\n      completed_at: new Date().toISOString()\n    }\n  }\n];\n"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        4032,
+        8512,
         0
       ],
       "id": "6bb05c8f-56a2-471b-992c-9731ded94446",
@@ -457,7 +457,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3568,
+        7152,
         -208
       ],
       "id": "c06cd293-db42-435c-a8ea-6b6dfec486fe",
@@ -470,11 +470,632 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3536,
+        7120,
         352
       ],
       "id": "ba2791bf-0397-4c02-8928-b46ddb597d30",
       "name": "Handle Routing Failure"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO email_processing (\n    email_id,\n    thread_id,\n    message_id,\n    sender,\n    subject,\n    status,\n    received_at\n)\nVALUES (\n    $1,\n    $2,\n    $3,\n    $4,\n    $5,\n    'received',\n    $6\n)\nON DUPLICATE KEY UPDATE\n    email_id = email_id;",
+        "options": {
+          "queryReplacement": "={{ [   $json.email_id,   $json.thread_id,   $json.message_id,   $json.sender,   $json.subject,   new Date($json.received_at).toISOString().slice(0, 23).replace('T', ' ') ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        672,
+        0
+      ],
+      "id": "b6ba2f66-f472-40ce-b471-605db02dc21f",
+      "name": "Register Email",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    status = 'processing',\n    attempt_count = attempt_count + 1,\n    claim_token = $1,\n    processing_started_at = UTC_TIMESTAMP(3)\nWHERE email_id = $2\n    AND status = 'received';",
+        "options": {
+          "queryReplacement": "={{ [\n  String($execution.id),\n  $('Validate and Normalize Email').first().json.email_id\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        896,
+        0
+      ],
+      "id": "04de1053-5008-4307-9eb3-ae1dad227742",
+      "name": "Claim Email Processing",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Validate and Normalize Email\").first().json;\nconst record = $input.first().json;\n\nif (record.email_id !== email.email_id) {\n  throw new Error(\"Database email ID mismatch\");\n}\n\nconst claimed =\n  record.database_status === \"processing\" &&\n  record.claim_token === String($execution.id);\n\nreturn [{\n  json: {\n    ...email,\n    processing_id: record.processing_id,\n    database_status: record.database_status,\n    attempt_count: record.attempt_count,\n    processing_claimed: claimed,\n    duplicate_detected: !claimed,\n    claim_checked_at: new Date().toISOString(),\n    status: claimed\n      ? \"processing\"\n      : \"duplicate_skipped\"\n  }\n}];;"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1344,
+        0
+      ],
+      "id": "ddd7d168-23b8-498b-b472-77cb08fcd345",
+      "name": "Restore Email Data"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "b2926725-f433-4d34-998b-c55279a08715",
+              "leftValue": "={{ $json.processing_claimed }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        1792,
+        0
+      ],
+      "id": "562c0ba3-356c-4a74-91a5-c9b49df57d7d",
+      "name": "Check Processing Claim"
+    },
+    {
+      "parameters": {
+        "jsCode": "return $input.all().map(item => {\n  const email = item.json;\n\n  return {\n    json: {\n      processing_id: email.processing_id,\n      email_id: email.email_id,\n      thread_id: email.thread_id,\n      subject: email.subject,\n      database_status: email.database_status,\n      processing_claimed: false,\n      duplicate_detected: true,\n      processing_skipped: true,\n      draft_allowed: false,\n      notification_allowed: false,\n      status: \"duplicate_skipped\",\n      reason: \"Email has already been claimed or processed\",\n      skipped_at: new Date().toISOString()\n    }\n  };\n});"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1952,
+        192
+      ],
+      "id": "3f6b5933-7c49-43f9-b3e9-b667d987a154",
+      "name": "Skip Duplicate Email"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS processing_id,\n    email_id,\n    status AS database_status,\n    attempt_count,\n    claim_token\nFROM email_processing\nWHERE email_id = $1;",
+        "options": {
+          "queryReplacement": "={{ [\n  $('Validate and Normalize Email').first().json.email_id\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        1120,
+        0
+      ],
+      "id": "e9196563-ea36-47f9-baae-defef309dca6",
+      "name": "Verify Processing Claim",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    category = $1,\n    priority = $2,\n    knowledge_references = $3,\n    validation_passed = TRUE,\n    requires_human_review = TRUE,\n    status = 'analysis_completed'\nWHERE id = $4\n    AND claim_token = $5\n    AND status = 'processing';",
+        "options": {
+          "queryReplacement": "={{ [\n  $json.analysis.category,\n  $json.analysis.priority,\n  JSON.stringify($json.analysis.knowledge_references),\n  $json.processing_id,\n  String($execution.id)\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        3552,
+        -96
+      ],
+      "id": "607cf187-6a3f-4240-bfff-8e020dfc1d83",
+      "name": "Save AI Analysis",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Validate AI Output\").first().json;\n\nif (email.validation_passed !== true) {\n  throw new Error(\"AI validation was not passed\");\n}\n\nreturn [{ json: email }];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3776,
+        -96
+      ],
+      "id": "90d581f5-94f3-4795-bfcb-79eedc4e0889",
+      "name": "Restore Analysis Data"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    status = 'validation_failed',\n    validation_passed = FALSE,\n    requires_human_review = TRUE,\n    failure_stage = 'ai_validation',\n    last_error = $1,\n    completed_at = UTC_TIMESTAMP(3)\nWHERE id = $2\n    AND claim_token = $3\n    AND status = 'processing';",
+        "options": {
+          "queryReplacement": "={{ [\n  JSON.stringify($json.validation_errors),\n  $json.processing_id,\n  String($execution.id)\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        3760,
+        112
+      ],
+      "id": "8d3aa26b-4529-493b-b4e8-e2d1c8388e98",
+      "name": "Save Validation Failure",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    draft_id = $1,\n    draft_message_id = $2,\n    status = 'draft_created'\nWHERE id = $3\n    AND claim_token = $4\n    AND status = 'draft_creating';",
+        "options": {
+          "queryReplacement": "={{ [   $json.draft_id,   $json.draft_message_id,   $json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        5776,
+        -80
+      ],
+      "id": "d730ca40-0feb-4ab7-9067-060819717911",
+      "name": "Save Draft Result",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Prepare Routing Data\").first().json;\nconst record = $input.first().json;\n\nif (\n  String(record.processing_id) !== String(email.processing_id) ||\n  record.database_status !== \"draft_created\" ||\n  record.claim_token !== String($execution.id) ||\n  record.draft_id !== email.draft_id ||\n  record.draft_message_id !== email.draft_message_id\n) {\n  throw new Error(\"Draft persistence verification failed\");\n}\n\nreturn [{\n  json: {\n    ...email,\n    draft_persisted: true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        6224,
+        -80
+      ],
+      "id": "2904e050-22ca-4848-806f-3682a303ba3b",
+      "name": "Restore Routing Data"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    assigned_team = $1,\n    assigned_queue = $2,\n    sla_target_minutes = $3,\n    sla_deadline = $4,\n    notification_required = $5,\n    notification_sent = $6,\n    status = 'awaiting_human_review',\n    completed_at = UTC_TIMESTAMP(3)\nWHERE id = $7\n    AND claim_token = $8\n    AND status = 'draft_created';",
+        "options": {
+          "queryReplacement": "={{ [   $json.assigned_team,   $json.assigned_queue,   $json.sla_target_minutes,   new Date($json.sla_deadline).toISOString().slice(0, 23).replace('T', ' '),   $json.notification_required ? 1 : 0,   $json.notification_sent ? 1 : 0,   $json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        9568,
+        -224
+      ],
+      "id": "fff06efd-563e-4e33-8e0f-fcd4a9e0bbc1",
+      "name": "Save Processing Result",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    status = 'draft_creating'\nWHERE id = $1\n    AND claim_token = $2\n    AND status = 'analysis_completed'\n    AND draft_id IS NULL;",
+        "options": {
+          "queryReplacement": "={{ [   $json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        4656,
+        -32
+      ],
+      "id": "cd1dbd95-73e2-478b-97cc-0a7838580125",
+      "name": "Reserve Draft Creation",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS processing_id,\n    status AS database_status,\n    claim_token,\n    draft_id\nFROM email_processing\nWHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [   $('Prepare Email Draft').first().json.processing_id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        4880,
+        -32
+      ],
+      "id": "8aff4f0f-aec1-4c59-a805-adcd88c62f19",
+      "name": "Verify Draft Permission",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Prepare Email Draft\").first().json;\nconst record = $input.first().json;\n\nif (\n  String(record.processing_id) !== String(email.processing_id) ||\n  record.database_status !== \"draft_creating\" ||\n  record.claim_token !== String($execution.id) ||\n  record.draft_id !== null\n) {\n  throw new Error(\"Draft creation permission denied\");\n}\n\nif (\n  email.validation_passed !== true ||\n  email.draft_allowed !== true\n) {\n  throw new Error(\"Email is not approved for draft creation\");\n}\n\nreturn [{\n  json: {\n    ...email,\n    draft_creation_authorized: true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        5104,
+        -32
+      ],
+      "id": "b9baef0d-3eee-4bed-8f5f-78349aa8226b",
+      "name": "Restore Draft Data"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS processing_id,\n    status AS database_status,\n    claim_token,\n    draft_id,\n    draft_message_id\nFROM email_processing\nWHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [   $('Prepare Routing Data').first().json.processing_id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        6000,
+        -80
+      ],
+      "id": "27e819ec-0d9a-4c19-af47-52674a1cfac1",
+      "name": "Verify Saved Draft",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO notification_logs (\n    processing_id,\n    notification_type,\n    notification_level,\n    channel,\n    target_team,\n    notification_subject,\n    status\n)\nVALUES (\n    $1,\n    'priority_alert',\n    $2,\n    'internal_email',\n    $3,\n    $4,\n    'pending'\n)\nON DUPLICATE KEY UPDATE\n    id = id;",
+        "options": {
+          "queryReplacement": "={{ [   $json.processing_id,   $json.notification_level,   $json.assigned_team,   $json.notification.subject ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        7392,
+        0
+      ],
+      "id": "44a574f2-0759-4691-abbb-6946c9300d6f",
+      "name": "Reserve Notification",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE notification_logs\nSET\n    status = 'sending',\n    claim_token = $1,\n    attempt_count = attempt_count + 1\nWHERE processing_id = $2\n    AND notification_type = 'priority_alert'\n    AND status = 'pending';",
+        "options": {
+          "queryReplacement": "={{ [   String($execution.id),   $('Prepare Internal Notification').first().json.processing_id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        7616,
+        0
+      ],
+      "id": "ecf2668d-a62a-4d1e-937a-9d94c79f9162",
+      "name": "Claim Notification",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS notification_log_id,\n    processing_id,\n    status AS notification_database_status,\n    claim_token\nFROM notification_logs\nWHERE processing_id = $1\n    AND notification_type = 'priority_alert';",
+        "options": {
+          "queryReplacement": "={{ [\n  Number($('Prepare Internal Notification').first().json.processing_id)\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        7840,
+        0
+      ],
+      "id": "3dc4a9b5-a92c-494b-9547-dfd34df3559e",
+      "name": "Verify Notification Claim",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Prepare Internal Notification\").first().json;\nconst record = $input.first().json;\n\nif (\n  String(record.processing_id) !== String(email.processing_id) ||\n  record.notification_database_status !== \"sending\" ||\n  record.claim_token !== String($execution.id)\n) {\n  throw new Error(\"Notification sending permission denied\");\n}\n\nif (\n  email.notification_required !== true ||\n  email.notification_prepared !== true ||\n  email.draft_persisted !== true\n) {\n  throw new Error(\"Notification is not ready for sending\");\n}\n\nreturn [{\n  json: {\n    ...email,\n    notification_log_id: record.notification_log_id,\n    notification_sending_authorized: true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        8064,
+        0
+      ],
+      "id": "f0ff98ed-a156-41d6-8882-39ef9625ae16",
+      "name": "Restore Notification Data"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE notification_logs\nSET\n    notification_message_id = $1,\n    notification_thread_id = $2,\n    status = 'sent',\n    sent_at = UTC_TIMESTAMP(3)\nWHERE id = $3\n    AND claim_token = $4\n    AND status = 'sending';",
+        "options": {
+          "queryReplacement": "={{ [   $json.notification_message_id,   $json.notification_thread_id,   $json.notification_log_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        8864,
+        0
+      ],
+      "id": "6ca858b0-4b4b-458a-87d0-c07d3fe1ff88",
+      "name": "Save Notification Result",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS notification_log_id,\n    status AS notification_database_status,\n    notification_message_id,\n    claim_token\nFROM notification_logs\nWHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [   $('Record Notification Result').first().json.notification_log_id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        9088,
+        0
+      ],
+      "id": "9d32acd3-b451-4e6d-9cbd-b299afc5f80e",
+      "name": "Verify Saved Notification",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const email = $(\"Record Notification Result\").first().json;\nconst record = $input.first().json;\n\nif (\n  String(record.notification_log_id) !==\n    String(email.notification_log_id) ||\n  record.notification_database_status !== \"sent\" ||\n  record.notification_message_id !== email.notification_message_id ||\n  record.claim_token !== String($execution.id)\n) {\n  throw new Error(\"Notification persistence verification failed\");\n}\n\nreturn [{\n  json: {\n    ...email,\n    notification_persisted: true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        9312,
+        0
+      ],
+      "id": "ed420ef0-e7c3-4c82-ad46-b6bafd6d3d80",
+      "name": "Restore Notification Result"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "SELECT\n    id AS processing_id,\n    email_id,\n    category,\n    priority,\n    status,\n    draft_id,\n    assigned_team,\n    assigned_queue,\n    notification_required,\n    notification_sent,\n    attempt_count,\n    claim_token,\n    completed_at\nFROM email_processing\nWHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [   $('Restore Email Data').first().json.processing_id ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        9792,
+        -224
+      ],
+      "id": "93d549fa-197c-4078-88e5-80397e947690",
+      "name": "Verify Processing Result",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const record = $input.first().json;\nconst email = $(\"Restore Email Data\").first().json;\n\nif (\n  String(record.processing_id) !== String(email.processing_id) ||\n  record.email_id !== email.email_id ||\n  record.claim_token !== String($execution.id) ||\n  record.status !== \"awaiting_human_review\" ||\n  !record.draft_id ||\n  !record.completed_at\n) {\n  throw new Error(\"Final processing state verification failed\");\n}\n\nconst notificationRequired =\n  Number(record.notification_required) === 1;\n\nconst notificationSent =\n  Number(record.notification_sent) === 1;\n\nif (notificationRequired !== notificationSent) {\n  throw new Error(\"Notification state mismatch\");\n}\n\nreturn [{\n  json: {\n    ...record,\n    notification_required: notificationRequired,\n    notification_sent: notificationSent,\n    processing_verified: true,\n    requires_human_review: true\n  }\n}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        10016,
+        -224
+      ],
+      "id": "187b695e-5210-48fb-80f3-d1a5035bcc86",
+      "name": "Verify Final State"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_logs (\n    processing_id,\n    event_type,\n    stage,\n    severity,\n    message,\n    details,\n    execution_id\n)\nVALUES (\n    $1,\n    'PROCESSING_COMPLETED',\n    'final_verification',\n    'INFO',\n    'Email processed successfully and awaiting human review',\n    $2,\n    $3\n);",
+        "options": {
+          "queryReplacement": "={{ [   $json.processing_id,   JSON.stringify({     category: $json.category,     priority: $json.priority,     assigned_team: $json.assigned_team,     draft_created: true,     notification_sent: $json.notification_sent,     attempt_count: $json.attempt_count   }),   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        10240,
+        -224
+      ],
+      "id": "bf0e2e02-433e-4ff1-991d-0f3b69fe5429",
+      "name": "Log Processing Success",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_logs (\n    processing_id,\n    event_type,\n    stage,\n    severity,\n    message,\n    details,\n    execution_id\n)\nVALUES (\n    $1,\n    'DUPLICATE_SKIPPED',\n    'email_deduplication',\n    'INFO',\n    'Previously registered email was skipped',\n    $2,\n    $3\n);",
+        "options": {
+          "queryReplacement": "={{ [\n  $json.processing_id,\n  JSON.stringify({\n    database_status: $json.database_status,\n    duplicate_detected: true,\n    processing_skipped: true\n  }),\n  String($execution.id)\n] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        2176,
+        192
+      ],
+      "id": "cc10a64f-e689-44dc-be4a-6d70f84b0e10",
+      "name": "Log Duplicate Email",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_logs (\n    processing_id,\n    event_type,\n    stage,\n    severity,\n    message,\n    details,\n    execution_id\n)\nSELECT\n    id,\n    'VALIDATION_FAILED',\n    'ai_validation',\n    'WARNING',\n    'AI output failed validation',\n    JSON_OBJECT('validation_passed', FALSE),\n    $1\nFROM email_processing\nWHERE id = $2\n    AND claim_token = $3\n    AND status = 'validation_failed';",
+        "options": {
+          "queryReplacement": "={{ [   String($execution.id),   $('Handle Validation Failure').first().json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        2288,
+        480
+      ],
+      "id": "e1832450-e9a7-483f-a0be-cbc42bb6b8a4",
+      "name": "Log Validation Failure",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    status = 'manual_review_required',\n    failure_stage = 'priority_routing',\n    last_error = $1\nWHERE id = $2\n    AND claim_token = $3\n    AND status = 'draft_created';",
+        "options": {
+          "queryReplacement": "={{ [   JSON.stringify($json.routing_errors),   $json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        7376,
+        352
+      ],
+      "id": "ee0b390b-8a9d-48b6-8b40-dc7bef562cae",
+      "name": "Save Routing Failure",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "INSERT INTO audit_logs (\n    processing_id,\n    event_type,\n    stage,\n    severity,\n    message,\n    execution_id\n)\nSELECT\n    id,\n    'ROUTING_FAILED',\n    'priority_routing',\n    'ERROR',\n    'Priority routing failed and requires manual review',\n    $1\nFROM email_processing\nWHERE id = $2\n    AND claim_token = $3\n    AND status = 'manual_review_required';",
+        "options": {
+          "queryReplacement": "={{ [   String($execution.id),   $('Handle Routing Failure').first().json.processing_id,   String($execution.id) ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        7600,
+        352
+      ],
+      "id": "5416f5ed-f7ae-444a-9a66-671518505a1c",
+      "name": "Log Routing Failure",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
     }
   ],
   "pinData": {},
@@ -494,7 +1115,7 @@
       "main": [
         [
           {
-            "node": "Load Knowledge Base",
+            "node": "Register Email",
             "type": "main",
             "index": 0
           }
@@ -582,7 +1203,7 @@
       "main": [
         [
           {
-            "node": "Prepare Email Draft",
+            "node": "Save AI Analysis",
             "type": "main",
             "index": 0
           }
@@ -611,7 +1232,7 @@
       "main": [
         [
           {
-            "node": "Create Gmail Draft",
+            "node": "Reserve Draft Creation",
             "type": "main",
             "index": 0
           }
@@ -633,7 +1254,7 @@
       "main": [
         [
           {
-            "node": "Assign Support Team",
+            "node": "Save Draft Result",
             "type": "main",
             "index": 0
           }
@@ -694,7 +1315,7 @@
       "main": [
         [
           {
-            "node": "Send Internal Notification",
+            "node": "Reserve Notification",
             "type": "main",
             "index": 0
           }
@@ -711,14 +1332,365 @@
           }
         ]
       ]
+    },
+    "Register Email": {
+      "main": [
+        [
+          {
+            "node": "Claim Email Processing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Email Processing": {
+      "main": [
+        [
+          {
+            "node": "Verify Processing Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Email Data": {
+      "main": [
+        [
+          {
+            "node": "Check Processing Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Processing Claim": {
+      "main": [
+        [
+          {
+            "node": "Load Knowledge Base",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Skip Duplicate Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Processing Claim": {
+      "main": [
+        [
+          {
+            "node": "Restore Email Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save AI Analysis": {
+      "main": [
+        [
+          {
+            "node": "Restore Analysis Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Analysis Data": {
+      "main": [
+        [
+          {
+            "node": "Prepare Email Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Handle Validation Failure": {
+      "main": [
+        [
+          {
+            "node": "Save Validation Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Draft Result": {
+      "main": [
+        [
+          {
+            "node": "Verify Saved Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Routing Data": {
+      "main": [
+        [
+          {
+            "node": "Assign Support Team",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Complete Standard Routing": {
+      "main": [
+        [
+          {
+            "node": "Save Processing Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Record Notification Result": {
+      "main": [
+        [
+          {
+            "node": "Save Notification Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve Draft Creation": {
+      "main": [
+        [
+          {
+            "node": "Verify Draft Permission",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Draft Permission": {
+      "main": [
+        [
+          {
+            "node": "Restore Draft Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Draft Data": {
+      "main": [
+        [
+          {
+            "node": "Create Gmail Draft",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Saved Draft": {
+      "main": [
+        [
+          {
+            "node": "Restore Routing Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reserve Notification": {
+      "main": [
+        [
+          {
+            "node": "Claim Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Claim Notification": {
+      "main": [
+        [
+          {
+            "node": "Verify Notification Claim",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Notification Claim": {
+      "main": [
+        [
+          {
+            "node": "Restore Notification Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Notification Data": {
+      "main": [
+        [
+          {
+            "node": "Send Internal Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Notification Result": {
+      "main": [
+        [
+          {
+            "node": "Verify Saved Notification",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Saved Notification": {
+      "main": [
+        [
+          {
+            "node": "Restore Notification Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Restore Notification Result": {
+      "main": [
+        [
+          {
+            "node": "Save Processing Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Processing Result": {
+      "main": [
+        [
+          {
+            "node": "Verify Processing Result",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Processing Result": {
+      "main": [
+        [
+          {
+            "node": "Verify Final State",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Final State": {
+      "main": [
+        [
+          {
+            "node": "Log Processing Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Skip Duplicate Email": {
+      "main": [
+        [
+          {
+            "node": "Log Duplicate Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Duplicate Email": {
+      "main": [
+        [
+          {
+            "node": "Log Validation Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Routing Failure": {
+      "main": [
+        [
+          {
+            "node": "Log Routing Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Log Routing Failure": {
+      "main": [
+        []
+      ]
+    },
+    "Save Validation Failure": {
+      "main": [
+        []
+      ]
+    },
+    "Handle Routing Failure": {
+      "main": [
+        [
+          {
+            "node": "Save Routing Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     }
   },
   "active": false,
   "settings": {
     "executionOrder": "v1",
-    "binaryMode": "separate"
+    "binaryMode": "separate",
+    "timeSavedMode": "fixed",
+    "errorWorkflow": "1aapX2GNR3wabn1X",
+    "callerPolicy": "workflowsFromSameOwner",
+    "availableInMCP": false
   },
-  "versionId": "b7dbf0bb-d16b-4c4b-8bbc-968d682fd4e3",
+  "versionId": "53e7dd28-8fd6-4a71-97d1-949d88799d7a",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "bb75baaabd60183e8698c6d5a552456f6fee21164ea59eea2be5ece8cfb9f313"

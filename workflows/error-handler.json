@@ -1,0 +1,66 @@
+{
+  "name": "AI Email Assistant - Error Handler",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "cf249b9d-3f65-43b0-8732-93d3a52b9597",
+      "name": "Error Trigger"
+    },
+    {
+      "parameters": {
+        "operation": "executeQuery",
+        "query": "UPDATE email_processing\nSET\n    failure_stage = $1,\n    last_error = $2,\n    status = 'manual_review_required'\nWHERE claim_token = $3\n    AND status IN (\n        'processing',\n        'analysis_completed',\n        'draft_creating',\n        'draft_created',\n        'notification_sending',\n        'notification_sent'\n    );",
+        "options": {
+          "queryReplacement": "={{ [   $json.execution?.lastNodeExecuted || 'unknown',   String(     $json.execution?.error?.message ||     'Unknown workflow execution error'   ).slice(0, 2000),   String($json.execution?.id || '') ] }}"
+        }
+      },
+      "type": "n8n-nodes-base.mySql",
+      "typeVersion": 2.6,
+      "position": [
+        224,
+        0
+      ],
+      "id": "e302a273-bf54-4336-8f9d-d369eb9cb4b0",
+      "name": "Record Execution Failure",
+      "credentials": {
+        "mySql": {
+          "id": "OnKhgyrEYDmAsqHp",
+          "name": "MySQL account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Record Execution Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "de93785b-a835-47be-a8fd-40000f4faa45",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "bb75baaabd60183e8698c6d5a552456f6fee21164ea59eea2be5ece8cfb9f313"
+  },
+  "nodeGroups": [],
+  "id": "1aapX2GNR3wabn1X",
+  "tags": []
+}

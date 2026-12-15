@@ -526,22 +526,195 @@ Phase 6 functional development is complete.
 
 Production readiness requires additional persistence, deduplication, error recovery, security review, and monitoring.
 
-### Phase 7
+## Phase 7 — Database Integration and Reliability Testing
 
-- Duplicate email detection
-- Persistent processing logs
-- API error handling
-- Retry behavior
-- Workflow execution failure recovery
-- Automated polling verification
-- Additional edge cases and adversarial inputs
+### Test Environment
 
-## 13. Conclusion
+- n8n self-hosted
+- MySQL 8.4
+- Adminer
+- Docker Compose
+- DeepSeek API
+- Gmail API with OAuth 2.0
 
-The current implementation successfully demonstrates Gmail-based email retrieval, knowledge-assisted AI analysis, structured output validation, conditional routing, and Gmail draft creation.
+### Test Objectives
 
-All six selected Gmail functional scenarios and all six post-optimization regression scenarios passed.
+- Verify persistent email processing records.
+- Verify database-backed processing ownership.
+- Prevent duplicate email processing across separate executions.
+- Verify Gmail draft persistence.
+- Verify internal notification persistence.
+- Validate audit logging.
+- Verify automatic workflow execution error handling.
 
-The validation layer successfully detected all six injected error conditions across two Gmail fault injection tests.
+### Integration Test Results
 
-The system remains a development-stage portfolio project requiring further operational reliability, security, and error handling improvements before production deployment.
+| Test ID | Scenario | Result |
+|---|---|---|
+| DB-TEST-001 | Database connectivity and record persistence | PASS |
+| TEST-013 | Previously claimed email detection | PASS |
+| TEST-014 | New email processing claim | PASS |
+| TEST-015 | Standard email end-to-end processing | PASS |
+| TEST-016 | Urgent notification processing | INTERRUPTED |
+| TEST-017 | Duplicate email processing | PASS |
+| TEST-018 | Invalid AI output integration test | FAIL — incorrect workflow connection |
+| TEST-019 | Automatic execution failure handling | PASS |
+| TEST-020 | Urgent notification processing retest | PASS |
+| TEST-021 | Invalid AI output integration retest | PASS |
+
+### TEST-015 — Standard Email Processing
+
+Observed results:
+
+- Category: Account Support
+- Priority: Medium
+- Assigned team: Account Support Team
+- Assigned queue: standard_support_queue
+- Draft identifier persisted: Yes
+- Notification required: No
+- Notification sent: No
+- Attempt count: 1
+- Final status: awaiting_human_review
+- Processing verification: Passed
+
+Audit logging was verified through an SQL query.
+
+Recorded event:
+
+```text
+PROCESSING_COMPLETED
+final_verification
+INFO
+```
+
+Result: PASS — core workflow and audit persistence.
+
+### TEST-016 — Interrupted Urgent Notification
+
+The workflow successfully created a Gmail draft, persisted the draft identifier and claimed the notification record.
+
+However, the notification verification query returned no output, preventing the remaining workflow from executing.
+
+Observed database states:
+
+- Email processing: draft_created
+- Notification: sending
+- Notification attempt count: 1
+
+The interrupted record was retained for investigation rather than automatically retried.
+
+Result: INTERRUPTED.
+
+### TEST-017 — Duplicate Email Processing
+
+The previously registered TEST-016 email was processed through the workflow again.
+
+Three duplicate-skip audit records were observed.
+
+Results:
+
+- Original processing attempt count remained 1.
+- Original processing state was preserved.
+- Duplicate processing was blocked.
+- DUPLICATE_SKIPPED audit events were persisted.
+
+Result: PASS — database-backed deduplication.
+
+### TEST-018 — Invalid AI Output Integration Test
+
+The workflow correctly detected invalid AI output.
+
+However, the validation failure branch was incorrectly connected to the routing failure branch, causing an unexecuted-node expression error.
+
+The incorrect workflow connections were corrected.
+
+Result: FAIL — workflow configuration defect.
+
+Retested using TEST-021.
+
+### TEST-019 — Global Error Handling
+
+A temporary Code node intentionally threw an execution error during automatic Gmail-triggered processing.
+
+The configured Error Trigger workflow updated the corresponding database record.
+
+Observed results:
+
+- Final status: manual_review_required
+- Failure stage: Simulate Execution Failure
+- Error message: TEST-019: Simulated workflow execution failure
+- Draft identifier: NULL
+- Attempt count: 1
+
+Result: PASS.
+
+### TEST-020 — Urgent Notification Retest
+
+Observed results:
+
+- Category: System Incident
+- Priority: Urgent
+- Assigned team: Incident Response Team
+- Assigned queue: urgent_incident_queue
+- Draft identifier persisted: Yes
+- Notification required: Yes
+- Notification sent: Yes
+- Attempt count: 1
+- Final status: awaiting_human_review
+- Processing verification: Passed
+
+The workflow successfully reached its final database verification stage after notification processing.
+
+Result: PASS — core urgent notification workflow.
+
+### TEST-021 — Invalid AI Output Retest
+
+Invalid structured AI output was intentionally injected into the workflow.
+
+The validation rules detected invalid fields, unsupported categories, unsupported priority levels and invalid knowledge references.
+
+Observed database results:
+
+- Status: validation_failed
+- Validation passed: False
+- Draft identifier: NULL
+- Failure stage: ai_validation
+- Validation errors persisted: Yes
+
+Result: PASS — validation failure state persistence.
+
+### Defect Register
+
+| Defect | Description | Status |
+|---|---|---|
+| BUG-004 | Duplicate Gmail drafts during repeated processing | Mitigated through database-backed deduplication |
+| BUG-005 | High-priority incidents classified as Urgent | Corrected in tested scenarios |
+| BUG-006 | Keyword retrieval does not fully understand negation | Known limitation |
+| BUG-007 | MySQL node did not expose affectedRows | Resolved using claim-token verification |
+| BUG-008 | SQL parameter ordering mismatch | Corrected |
+| BUG-009 | Notification verification query returned no data | Successful retest; exact root cause not fully established |
+| BUG-010 | Validation failure branch connected to routing failure branch | Corrected and retested |
+
+### Verification Limitations
+
+- Final Gmail mailbox checks were not independently documented for every integration test.
+- TEST-020 reached final database verification, but direct recipient-side delivery evidence was not recorded in this report.
+- TEST-021 validation failure persistence was confirmed, but the audit event was not independently verified.
+- TEST-016 remains an interrupted operation requiring manual reconciliation.
+- Concurrent execution stress testing was not performed.
+- Exactly-once external Gmail delivery is not guaranteed.
+- Tests were performed using a limited set of synthetic emails.
+
+### Conclusion
+
+The five primary integration scenarios passed their core acceptance criteria:
+
+1. Standard email processing.
+2. Urgent notification processing.
+3. Database-backed email deduplication.
+4. Invalid AI output rejection.
+5. Global execution failure handling.
+
+The project demonstrates a functional AI-powered email automation MVP with persistent processing states, human oversight, database-backed deduplication and exception handling.
+
+The system is suitable for portfolio demonstration but requires additional security, reliability and operational testing before production deployment.
