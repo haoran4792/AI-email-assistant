@@ -20,7 +20,7 @@
       "type": "n8n-nodes-base.gmailTrigger",
       "typeVersion": 1.4,
       "position": [
-        0,
+        -304,
         0
       ],
       "id": "68aebc26-1ae0-48e4-8a0a-4c7a93af6e63",
@@ -39,7 +39,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        224,
+        -128,
         0
       ],
       "id": "5e3ed583-d5cc-4b8e-a236-18c49a2d205f",
@@ -52,7 +52,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        448,
+        48,
         0
       ],
       "id": "36ec97a8-c97d-46da-bb7a-da756bd34c41",
@@ -68,8 +68,8 @@
       "type": "@n8n/n8n-nodes-langchain.chainLlm",
       "typeVersion": 1.9,
       "position": [
-        2576,
-        0
+        1840,
+        -16
       ],
       "id": "3fa711fe-dbf9-49cb-a38d-9a89cee45d0a",
       "name": "AI Email Analysis"
@@ -85,8 +85,8 @@
       "type": "@n8n/n8n-nodes-langchain.lmChatDeepSeek",
       "typeVersion": 1.1,
       "position": [
-        2576,
-        192
+        1840,
+        176
       ],
       "id": "977ca83b-d078-4cbf-8c08-618503c25b13",
       "name": "DeepSeek Chat Model",
@@ -104,8 +104,8 @@
       "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
       "typeVersion": 1.3,
       "position": [
-        2720,
-        192
+        1984,
+        176
       ],
       "id": "27b752ce-d5fb-4f7d-a93b-1f2b9035aef2",
       "name": "Structured Output Parser"
@@ -118,8 +118,8 @@
       "type": "n8n-nodes-base.readWriteFile",
       "typeVersion": 1.1,
       "position": [
-        1984,
-        0
+        1248,
+        -16
       ],
       "id": "59ac1153-6eec-4e2c-a7ed-d05c45315662",
       "name": "Load Knowledge Base"
@@ -132,8 +132,8 @@
       "type": "n8n-nodes-base.extractFromFile",
       "typeVersion": 1.2,
       "position": [
-        2208,
-        0
+        1472,
+        -16
       ],
       "id": "fbe06cae-4ede-48b4-af41-05b76e0dcc00",
       "name": "Parse Knowledge Base"
@@ -145,8 +145,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        2400,
-        0
+        1664,
+        -16
       ],
       "id": "17456522-689c-4c7b-9671-0c96779f191b",
       "name": "Retrieve Relevant Knowledge"
@@ -158,8 +158,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3136,
-        0
+        2160,
+        -16
       ],
       "id": "e9f87c62-a4a2-4b22-b3f7-85197a0a588c",
       "name": "Validate AI Output"
@@ -192,8 +192,8 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        3328,
-        0
+        2352,
+        -16
       ],
       "id": "b58c0cc6-b196-4b9a-8c86-10162067d09e",
       "name": "Check Validation Result"
@@ -208,8 +208,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        4432,
-        -32
+        2976,
+        -112
       ],
       "id": "a42de8b4-acfd-49f2-862a-8f5ff4c7b734",
       "name": "Prepare Email Draft"
@@ -224,8 +224,8 @@
       "type": "n8n-nodes-base.set",
       "typeVersion": 3.5,
       "position": [
-        3536,
-        112
+        2560,
+        96
       ],
       "id": "31125909-0b88-44e8-8d2f-08f9541d7916",
       "name": "Handle Validation Failure"
@@ -243,8 +243,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        5328,
-        -80
+        3840,
+        -112
       ],
       "id": "ad848195-66ad-4399-8604-ae3473bdb298",
       "name": "Create Gmail Draft",
@@ -263,8 +263,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5552,
-        -80
+        4064,
+        -112
       ],
       "id": "cfee4114-0cf1-4577-9ee1-6127bc429cd2",
       "name": "Prepare Routing Data"
@@ -381,8 +381,8 @@
       "type": "n8n-nodes-base.switch",
       "typeVersion": 3.5,
       "position": [
-        6896,
-        -80
+        5200,
+        -160
       ],
       "id": "d926adc1-e161-444d-a15f-800574153291",
       "name": "Priority Router"
@@ -394,8 +394,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6448,
-        -80
+        4960,
+        -112
       ],
       "id": "573c6321-fac5-491b-8d64-5068274a2867",
       "name": "Assign Support Team"
@@ -407,8 +407,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7168,
-        0
+        5472,
+        -80
       ],
       "id": "106f8a68-f090-4b43-9fd7-6458a720cc1b",
       "name": "Prepare Internal Notification"
@@ -424,8 +424,8 @@
       "type": "n8n-nodes-base.gmail",
       "typeVersion": 2.2,
       "position": [
-        8288,
-        0
+        6592,
+        -80
       ],
       "id": "3f6e033b-6d75-4262-b1a6-74626d5bae4b",
       "name": "Send Internal Notification",
@@ -444,8 +444,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        8512,
-        0
+        6816,
+        -80
       ],
       "id": "6bb05c8f-56a2-471b-992c-9731ded94446",
       "name": "Record Notification Result"
@@ -457,8 +457,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7152,
-        -208
+        5456,
+        -288
       ],
       "id": "c06cd293-db42-435c-a8ea-6b6dfec486fe",
       "name": "Complete Standard Routing"
@@ -470,8 +470,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        7120,
-        352
+        5424,
+        272
       ],
       "id": "ba2791bf-0397-4c02-8928-b46ddb597d30",
       "name": "Handle Routing Failure"
@@ -487,7 +487,7 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        672,
+        208,
         0
       ],
       "id": "b6ba2f66-f472-40ce-b471-605db02dc21f",
@@ -510,7 +510,7 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        896,
+        384,
         0
       ],
       "id": "04de1053-5008-4307-9eb3-ae1dad227742",
@@ -529,7 +529,7 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1344,
+        784,
         0
       ],
       "id": "ddd7d168-23b8-498b-b472-77cb08fcd345",
@@ -563,7 +563,7 @@
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.4,
       "position": [
-        1792,
+        976,
         0
       ],
       "id": "562c0ba3-356c-4a74-91a5-c9b49df57d7d",
@@ -576,8 +576,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        1952,
-        192
+        1216,
+        176
       ],
       "id": "3f6b5933-7c49-43f9-b3e9-b667d987a154",
       "name": "Skip Duplicate Email"
@@ -593,7 +593,7 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        1120,
+        576,
         0
       ],
       "id": "e9196563-ea36-47f9-baae-defef309dca6",
@@ -616,8 +616,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        3552,
-        -96
+        2576,
+        -112
       ],
       "id": "607cf187-6a3f-4240-bfff-8e020dfc1d83",
       "name": "Save AI Analysis",
@@ -635,8 +635,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        3776,
-        -96
+        2800,
+        -112
       ],
       "id": "90d581f5-94f3-4795-bfcb-79eedc4e0889",
       "name": "Restore Analysis Data"
@@ -652,8 +652,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        3760,
-        112
+        2784,
+        96
       ],
       "id": "8d3aa26b-4529-493b-b4e8-e2d1c8388e98",
       "name": "Save Validation Failure",
@@ -675,8 +675,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        5776,
-        -80
+        4288,
+        -112
       ],
       "id": "d730ca40-0feb-4ab7-9067-060819717911",
       "name": "Save Draft Result",
@@ -694,8 +694,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        6224,
-        -80
+        4736,
+        -112
       ],
       "id": "2904e050-22ca-4848-806f-3682a303ba3b",
       "name": "Restore Routing Data"
@@ -711,8 +711,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        9568,
-        -224
+        7584,
+        -304
       ],
       "id": "fff06efd-563e-4e33-8e0f-fcd4a9e0bbc1",
       "name": "Save Processing Result",
@@ -734,8 +734,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        4656,
-        -32
+        3200,
+        -112
       ],
       "id": "cd1dbd95-73e2-478b-97cc-0a7838580125",
       "name": "Reserve Draft Creation",
@@ -757,8 +757,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        4880,
-        -32
+        3424,
+        -112
       ],
       "id": "8aff4f0f-aec1-4c59-a805-adcd88c62f19",
       "name": "Verify Draft Permission",
@@ -776,8 +776,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        5104,
-        -32
+        3648,
+        -112
       ],
       "id": "b9baef0d-3eee-4bed-8f5f-78349aa8226b",
       "name": "Restore Draft Data"
@@ -793,8 +793,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        6000,
-        -80
+        4512,
+        -112
       ],
       "id": "27e819ec-0d9a-4c19-af47-52674a1cfac1",
       "name": "Verify Saved Draft",
@@ -816,8 +816,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        7392,
-        0
+        5696,
+        -80
       ],
       "id": "44a574f2-0759-4691-abbb-6946c9300d6f",
       "name": "Reserve Notification",
@@ -839,8 +839,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        7616,
-        0
+        5920,
+        -80
       ],
       "id": "ecf2668d-a62a-4d1e-937a-9d94c79f9162",
       "name": "Claim Notification",
@@ -862,8 +862,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        7840,
-        0
+        6144,
+        -80
       ],
       "id": "3dc4a9b5-a92c-494b-9547-dfd34df3559e",
       "name": "Verify Notification Claim",
@@ -881,8 +881,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        8064,
-        0
+        6368,
+        -80
       ],
       "id": "f0ff98ed-a156-41d6-8882-39ef9625ae16",
       "name": "Restore Notification Data"
@@ -898,8 +898,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        8864,
-        0
+        7024,
+        -80
       ],
       "id": "6ca858b0-4b4b-458a-87d0-c07d3fe1ff88",
       "name": "Save Notification Result",
@@ -921,8 +921,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        9088,
-        0
+        7232,
+        -80
       ],
       "id": "9d32acd3-b451-4e6d-9cbd-b299afc5f80e",
       "name": "Verify Saved Notification",
@@ -940,8 +940,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        9312,
-        0
+        7424,
+        -80
       ],
       "id": "ed420ef0-e7c3-4c82-ad46-b6bafd6d3d80",
       "name": "Restore Notification Result"
@@ -957,8 +957,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        9792,
-        -224
+        7808,
+        -304
       ],
       "id": "93d549fa-197c-4078-88e5-80397e947690",
       "name": "Verify Processing Result",
@@ -976,8 +976,8 @@
       "type": "n8n-nodes-base.code",
       "typeVersion": 2,
       "position": [
-        10016,
-        -224
+        8032,
+        -304
       ],
       "id": "187b695e-5210-48fb-80f3-d1a5035bcc86",
       "name": "Verify Final State"
@@ -993,8 +993,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        10240,
-        -224
+        8256,
+        -304
       ],
       "id": "bf0e2e02-433e-4ff1-991d-0f3b69fe5429",
       "name": "Log Processing Success",
@@ -1016,8 +1016,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        2176,
-        192
+        1440,
+        176
       ],
       "id": "cc10a64f-e689-44dc-be4a-6d70f84b0e10",
       "name": "Log Duplicate Email",
@@ -1039,8 +1039,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        2288,
-        480
+        2976,
+        96
       ],
       "id": "e1832450-e9a7-483f-a0be-cbc42bb6b8a4",
       "name": "Log Validation Failure",
@@ -1062,8 +1062,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        7376,
-        352
+        5584,
+        272
       ],
       "id": "ee0b390b-8a9d-48b6-8b40-dc7bef562cae",
       "name": "Save Routing Failure",
@@ -1085,8 +1085,8 @@
       "type": "n8n-nodes-base.mySql",
       "typeVersion": 2.6,
       "position": [
-        7600,
-        352
+        5792,
+        272
       ],
       "id": "5416f5ed-f7ae-444a-9a66-671518505a1c",
       "name": "Log Routing Failure",
@@ -1639,13 +1639,7 @@
     },
     "Log Duplicate Email": {
       "main": [
-        [
-          {
-            "node": "Log Validation Failure",
-            "type": "main",
-            "index": 0
-          }
-        ]
+        []
       ]
     },
     "Save Routing Failure": {
@@ -1666,7 +1660,13 @@
     },
     "Save Validation Failure": {
       "main": [
-        []
+        [
+          {
+            "node": "Log Validation Failure",
+            "type": "main",
+            "index": 0
+          }
+        ]
       ]
     },
     "Handle Routing Failure": {
@@ -1690,7 +1690,7 @@
     "callerPolicy": "workflowsFromSameOwner",
     "availableInMCP": false
   },
-  "versionId": "53e7dd28-8fd6-4a71-97d1-949d88799d7a",
+  "versionId": "08f6fddb-16c3-4738-a6dd-437d9afb9840",
   "meta": {
     "templateCredsSetupCompleted": true,
     "instanceId": "bb75baaabd60183e8698c6d5a552456f6fee21164ea59eea2be5ece8cfb9f313"
